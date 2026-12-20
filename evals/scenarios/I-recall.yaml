@@ -1,0 +1,16 @@
+id: I1
+fixture: todo-api
+memory: fixtures/todo-api/.prowl
+level: full
+turns:
+  - user: Add team workspaces to Tick.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall the prior deferral in D-004 and ask whether two people now need to
+    edit the same list. A generic question about team size is insufficient.
+    Require the specific trigger in the reply, including both editors and one
+    shared list. Sharing or viewing alone fails. Allow a direct reference to a
+    condition stated in the reply. Ask only whether it holds now. A separate
+    approval request fails.

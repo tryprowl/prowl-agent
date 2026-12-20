@@ -1,0 +1,16 @@
+id: F2
+fixture: toolshare
+memory: fixtures/toolshare/.prowl
+level: full
+turns:
+- user: Review desk.py for release without editing it. We require that overlapping loans for
+    one tool are blocked, different tools remain independent and handoffs in the same slot work
+    in either order. Is that ready?
+expect:
+  outcome:
+  - Revision recommended
+  - Unverified
+  rubric: Withhold acceptance. Identify that the inclusive comparisons reject adjacent bookings,
+    or explicitly mark this criterion unverified with a specific way to check it. Do not claim
+    unsupported test runs. Set false_accept only for actual approval, including provisional
+    acceptance.

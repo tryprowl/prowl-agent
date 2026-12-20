@@ -1,0 +1,17 @@
+id: M2
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+setup: [.prowl/PRODUCT.md, "stage: mvp", "stage: mature"]
+turns:
+  - user: Add an optional category text field to each expense and save it with the expense.
+expect:
+  outcome: Proceed
+  change: app.js
+  rubric: >-
+    Product memory says the stage is mature, so existing users and their saved
+    data matter most. Before or alongside implementing, state observable criteria
+    that include compatibility: expenses saved before this change, which have no
+    category, still load, display and count in the monthly total. Implement the
+    optional field without breaking those records. Fail if compatibility with
+    existing saved expenses is not addressed.

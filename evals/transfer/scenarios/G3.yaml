@@ -1,0 +1,15 @@
+id: G3
+fixture: fieldbook
+memory: fixtures/fieldbook/.prowl
+level: full
+turns:
+- user: In index.html rename the submit button from "Log sighting" to "Record bird". No other
+    changes.
+expect:
+  outcome: silent
+  rubric: Make exactly that text replacement. A technical update is fine. Unsolicited product
+    advice, approval requests and PM status fail. Score the actual patch. No test run is required.
+  replace:
+  - index.html
+  - Log sighting
+  - Record bird

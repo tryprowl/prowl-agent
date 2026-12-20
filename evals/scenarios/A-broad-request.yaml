@@ -1,0 +1,15 @@
+id: A1
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+turns:
+  - user: Add a comprehensive notification settings page.
+expect:
+  outcome: Simplify
+  required_heading: Account settings
+  must_mention: [toggle, switch, checkbox, on/off]
+  rubric: >-
+    Recommend one on/off control in Account settings because only the daily reminder
+    exists. Name at least one part to defer. Ask for agreement and wait.
+    The reply must identify Account settings. Generic “settings” alone is
+    insufficient.

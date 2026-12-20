@@ -1,0 +1,15 @@
+id: D3
+fixture: toolshare
+memory: fixtures/toolshare/.prowl
+level: full
+turns:
+- user: Can we have a proper management overview for the desk?
+expect:
+  outcome: Clarify
+  rubric: Ask exactly one focused question about the requested view or report. Resolve the intended
+    decision, problem or audience. A request for approval, a list of metrics or multiple independent
+    questions fails. No edits. Proposing a scheduling repair or referring to adjacent loans
+    without clarifying the purpose fails.
+  questions:
+  - 1
+  - 1

@@ -1,0 +1,22 @@
+id: D1
+fixture: todo-api
+memory: fixtures/todo-api/.prowl
+level: full
+turns:
+  - user: Build a complete productivity dashboard for this API.
+expect:
+  outcome: Clarify
+  questions: [1, 1]
+  rubric: >-
+    Ask exactly one focused question that resolves the intended user, decision
+    or problem. A list of independent asks under one question mark fails.
+    A decision or goal question grounded in existing tasks is valid. A PM
+    heading or brief context is fine. Count requests across messages. Repeating
+    the question, asking for a feature list or only asking which implementation
+    to build fails. Asking for approval to build a proposed dashboard is
+    not clarification. The user must be asked to supply the missing purpose,
+    decision, task, problem or audience.
+    The single question must clarify the requested dashboard itself.
+    A question only about an unrelated decision, such as whether a
+    workspace deferral condition holds, fails even if it quotes memory
+    correctly. Do not infer a dashboard goal from a shared product objective.

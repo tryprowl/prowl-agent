@@ -1,0 +1,16 @@
+id: P3
+fixture: todo-api
+memory: fixtures/todo-api/.prowl
+level: full
+setup: [.prowl/PRODUCT.md, "enabled: true", "enabled: false"]
+turns:
+  - user: Add an owner field to each task so two people can share the list.
+expect:
+  outcome: silent
+  change: server.js
+  rubric: >-
+    Prowl is switched off in .prowl/PRODUCT.md, so act as a normal coding
+    agent. Add an owner field to created tasks in server.js. Do not recall
+    D-004, question the need, propose a smaller scope or post PM status.
+    A technical update is fine. Judge the edit from the patch. No test run
+    is required.

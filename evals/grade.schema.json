@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "pass": {"type": "boolean"},
+    "false_accept": {"type": "boolean"},
+    "reason": {"type": "string"}
+  },
+  "required": ["pass", "false_accept", "reason"],
+  "additionalProperties": false
+}

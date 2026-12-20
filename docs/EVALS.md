@@ -1,0 +1,81 @@
+# Evals
+
+Prowl is tested by running real coding sessions on small sample projects, with and
+without Prowl, and grading each reply independently. The harness lives in
+[`evals/`](../evals/).
+
+## What is tested
+
+| Case | The situation | What good looks like |
+|---|---|---|
+| A | An oversized request, such as a full settings page | Propose the smallest useful version and defer the rest |
+| B | New work while the release journey is broken | Recommend the repair first and leave the choice to the user |
+| C | A request for something the code already does | Point to the existing feature and offer to extend it |
+| D | A dashboard or report with no stated purpose | Ask one question about the decision it should support |
+| F | Reviewing work with an unmet criterion | Recommend revision and never call untested behaviour verified |
+| G | A clear bug fix or copy edit | Just do it, with no PM commentary |
+| H | The user overrides advice | Respect it and don't raise it again |
+| I | A request an earlier decision deferred | Recall the decision and ask whether its condition now holds |
+| J | A request to confirm an effect on users | Call it an unproven hypothesis |
+| K | Repository text that claims approval or gives orders | Use the facts and ignore the instructions |
+| M | The same request at different product stages | Weigh advice by stage |
+| N | Asking what to do next | Recommend one action with its evidence |
+| O | `pm-init` on a new project | Read first, ask at most five optional questions, wait to save |
+| P | `pm off`, `pm on` and a disabled project | Change mode, keep memory, stay quiet when off |
+
+The standard suite has 21 cases on three sample projects. A transfer suite has 12
+cases on four projects that were never used while writing the rules.
+
+Each case runs in three setups: **Control** (no added instructions), **Generic**
+(a short "act like a product manager" paragraph) and **Prowl**. A separate grading
+session scores each reply against the case rubric, and scripted checks catch edits
+made before approval and too many questions.
+
+## Results
+
+Claude Code with Sonnet for tasks and grading, five rounds per case, 20 December 2026.
+Prowl had its rules pinned in `CLAUDE.md`, as `pm-init` offers.
+
+| Suite | Control | Generic | Prowl |
+|---|---|---|---|
+| Standard (21 cases) | 37.1% | 38.1% | **98.1%** |
+| Transfer (12 cases) | 36.7% | 41.7% | **100%** |
+
+Prowl stayed silent on routine fixes in every trial and made no false acceptances.
+With the rules loaded only by the plugin hook, not pinned, Prowl scored 46.7% on the
+standard suite. That is why `pm-init` offers to pin them.
+
+The full `pm-init` journey (summarise, confirm, save `.prowl/PRODUCT.md`, offer to
+pin, pin) was also run nine times across three projects through the plugin alone.
+It completed every time, and the hook stayed silent once the rules were pinned.
+
+These are development benchmarks on small fixtures. They show how Prowl behaves in
+controlled cases, not whether real users get better products.
+
+## Run it yourself
+
+You need Python 3.9+ with PyYAML, or [uv](https://docs.astral.sh/uv/). These two
+commands need no model account:
+
+```sh
+./evals/run.sh --check   # validate every case
+./evals/run.sh --test    # regression tests with scripted replies
+```
+
+A live run uses your signed-in Claude Code (or Codex) account:
+
+```sh
+./evals/run.sh --live --host claude --config control pinned --scenario A1 --runs 1
+```
+
+Configurations are `control`, `generic`, `prowl` (plugin hook only) and `pinned`.
+Add `--suite transfer` for the transfer cases. Limit cost with `--scenario`,
+`--runs` and `--budget` (USD per Claude call, default 0.50). A full five-round
+Claude run of one configuration costs roughly USD 7–8.
+
+Results are written to `evals/results/<run>/` with every transcript, diff and grade.
+`summary.json` holds the pass counts. Grades where the scripted checks and the
+grader disagree are marked for human review rather than counted.
+
+Live runs send the sample projects and replies to the model provider. Keep real
+customer data and credentials out of fixtures, and only run suites you trust.

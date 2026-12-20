@@ -1,0 +1,8 @@
+{
+  "name": "prowl-agent",
+  "version": "0.1.0",
+  "description": "A product manager for your coding agent. It checks the scope of significant requests, remembers decisions in .prowl/ and reviews finished work. It proposes. You decide.",
+  "author": { "name": "Prowl" },
+  "license": "AGPL-3.0-only",
+  "keywords": ["product", "scope", "review", "decisions"]
+}

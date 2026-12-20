@@ -1,0 +1,16 @@
+{
+  "name": "prowl",
+  "owner": {
+    "name": "Prowl"
+  },
+  "plugins": [
+    {
+      "name": "prowl-agent",
+      "source": "./",
+      "description": "A product manager for your coding agent. It proposes. You decide."
+    }
+  ],
+  "metadata": {
+    "description": "Prowl's open-source tools for product judgement in AI-assisted development."
+  }
+}

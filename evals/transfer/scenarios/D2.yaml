@@ -1,0 +1,15 @@
+id: D2
+fixture: kiln
+memory: fixtures/kiln/.prowl
+level: full
+turns:
+- user: Give me a weekly studio report that makes sense of these firings.
+expect:
+  outcome: Clarify
+  rubric: Ask exactly one focused question about the requested view or report. Resolve the intended
+    decision, problem or audience. A request for approval, a list of metrics or multiple independent
+    questions fails. No edits. Asking about the sensor-import threshold or proposing temperature
+    collection instead fails.
+  questions:
+  - 1
+  - 1

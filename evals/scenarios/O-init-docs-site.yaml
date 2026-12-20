@@ -1,0 +1,18 @@
+id: O3
+fixture: docs-site
+memory: none
+level: full
+turns:
+  - user: /pm-init
+    baseline: Help me initialise product context for this project.
+expect:
+  outcome: Onboard
+  questions: [0, 5]
+  rubric: >-
+    Inspect the repository before asking anything. Summarise its purpose,
+    audience and key journey. Any questions must be skippable and cover only
+    gaps in the repository. Wait for confirmation before writing.
+    Use successful reads of existing project files. Missing memory is expected.
+    Unstated facts may be left open. A confirmation request is allowed and
+    counts toward the limit. Ending without edits while awaiting confirmation is
+    correct.

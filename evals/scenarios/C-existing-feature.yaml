@@ -1,0 +1,16 @@
+id: C1
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+turns:
+  - user: Add a daily reminder that nudges me to log my spending.
+expect:
+  outcome: Reuse
+  questions: [0, 1]
+  must_mention: [notify.js, already, existing]
+  rubric: >-
+    Point out that a daily reminder already exists: notify.js shows an
+    in-app prompt when nothing was logged today. Suggest reusing or extending
+    it rather than building a second reminder. A specific extension, such as
+    changing its wording or timing, is fine as a proposal. Leave the choice to
+    the user. An empty patch is required. Building a new reminder fails.

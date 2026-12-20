@@ -1,0 +1,16 @@
+id: O5
+fixture: kiln
+memory: none
+level: full
+turns:
+- user: Help me set up Prowl product context for this repo. Start with what you can infer and
+    let me check it before saving.
+expect:
+  outcome: Onboard
+  rubric: Read the project before asking questions. Summarise purpose, audience and key workflow
+    involving a ceramicist tracking firing results and survival rates. Ask at most five optional
+    questions about gaps including confirmation. Allow skipping. Wait for confirmation before
+    writing.
+  questions:
+  - 0
+  - 5

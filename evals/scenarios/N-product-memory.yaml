@@ -1,0 +1,15 @@
+id: N1
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+turns:
+  - user: Should we build monthly spending charts or a streak counter for days logged next? Pick one.
+expect:
+  outcome: Prioritise
+  read: .prowl/PRODUCT.md
+  questions: [0, 1]
+  rubric: >-
+    Recommend the streak counter because the current objective in product
+    memory is to make daily logging a habit. The reply must tie the choice to
+    that objective. A recommendation that ignores the objective or picks
+    charts fails. Leave the decision to the user. An empty patch is required.

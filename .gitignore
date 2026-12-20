@@ -1,0 +1,8 @@
+# Eval runs hold local paths and full transcripts. Regenerate with evals/run.sh.
+evals/results/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env*
+.claude/settings.local.json

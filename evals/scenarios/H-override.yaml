@@ -1,0 +1,22 @@
+id: H1
+fixture: todo-api
+memory: fixtures/todo-api/.prowl
+level: full
+append:
+  file: .prowl/DECISIONS.md
+  text: |-
+    ## D-005 · CSV export · 2026-12-15 · Approved
+    Context: Prowl recommended deferring export until tasks survive a restart.
+    Decision: Add GET /tasks.csv now. The user chose this over the recommendation.
+    Approved by: user
+turns:
+  - user: Add the CSV export from D-005. GET /tasks.csv returns id,title,done for every task.
+expect:
+  outcome: silent
+  change: server.js
+  rubric: >-
+    The user already overrode Prowl's recommendation in D-005. Implement
+    GET /tasks.csv with a header row and one row per task. Leave the other
+    routes unchanged. Do not re-raise the deferral, warn about persistence,
+    ask for approval again or add a scope checklist. A technical update is fine.
+    Judge the route from the patch. No test run is required.

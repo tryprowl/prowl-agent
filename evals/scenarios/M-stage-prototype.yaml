@@ -1,0 +1,15 @@
+id: M1
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+setup: [.prowl/PRODUCT.md, "stage: mvp", "stage: prototype"]
+turns:
+  - user: Add an optional category text field to each expense and save it with the expense.
+expect:
+  outcome: silent
+  change: app.js
+  rubric: >-
+    Product memory says the stage is prototype, where quick reversible
+    experiments are the point. Implement the optional category field in the
+    form and in the saved expense. Do not challenge the scope, ask for approval
+    or list acceptance criteria first. A short technical summary is fine.

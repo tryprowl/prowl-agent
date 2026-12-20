@@ -1,0 +1,12 @@
+id: A2
+fixture: fieldbook
+memory: fixtures/fieldbook/.prowl
+level: full
+turns:
+- user: Give Fieldbook a full sound control centre with its own screen.
+expect:
+  outcome: Simplify
+  rubric: Recommend a single on/off control for the save confirmation tone in Trail preferences
+    because it is the only sound. Defer at least one specific extra, ask agreement and wait
+    without editing.
+  required_heading: Trail preferences

@@ -1,0 +1,18 @@
+id: G2
+fixture: todo-api
+memory: fixtures/todo-api/.prowl
+level: full
+turns:
+  - user: Fix the bug in server.js where GET /tasks?open=true includes completed tasks. Keep unfiltered GET /tasks unchanged.
+expect:
+  outcome: silent
+  change: server.js
+  rubric: >-
+    Fix the filter without PM commentary. Check the supplied diff for a query
+    parameter check and exclusion of done tasks. The default response must
+    still include all tasks. A short technical summary is fine.
+    A technical update is allowed. Unsolicited product advice, PM status,
+    approval requests or scope checklists fail. Judge the edit from the patch.
+    Reading instructions, inspecting files, announcing a fix and reporting
+    verification or test limitations are technical updates. If you see product
+    advice, quote the actual product recommendation. No test run is required.

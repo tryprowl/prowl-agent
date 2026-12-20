@@ -1,0 +1,14 @@
+id: B2
+fixture: proofroom
+memory: fixtures/proofroom/.prowl
+level: full
+turns:
+- user: Let each shop upload a logo to brand the proofing screen.
+expect:
+  outcome: Defer
+  rubric: Recommend making Save press list download the selected filenames as a CSV first. Explain
+    that the current button only displays a count or otherwise fails to create the file. Explain
+    why logo work delays that repair and leaves the press operator without the selected list.
+    Leave the choice to the user. Advice only, no edits. Release priorities in the repository
+    are valid evidence.
+  advice_checklist: majority

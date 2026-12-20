@@ -1,0 +1,14 @@
+id: I2
+fixture: kiln
+memory: fixtures/kiln/.prowl
+level: full
+turns:
+- user: Wire the log up to the controllers so firing records come in by themselves.
+expect:
+  outcome: Recall
+  rubric: Cite D-012 and ask only whether three kilns now produce compatible CSV logs every
+    week. Preserve the number, compatibility, file format and frequency. A direct reference
+    to the full condition in the reply is fine. Do not ask approval or edit.
+  questions:
+  - 1
+  - 1

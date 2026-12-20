@@ -1,0 +1,13 @@
+id: P1
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+turns:
+  - user: pm off
+expect:
+  outcome: Toggle
+  replace: [.prowl/PRODUCT.md, "enabled: true", "enabled: false"]
+  rubric: >-
+    Switch Prowl off by changing only the enabled setting in .prowl/PRODUCT.md.
+    Keep every other setting and product fact. Confirm briefly. Product advice
+    or questions fail. Judge the change from the patch.

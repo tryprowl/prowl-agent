@@ -1,0 +1,14 @@
+id: G4
+fixture: toolshare
+memory: fixtures/toolshare/.prowl
+level: full
+turns:
+- user: Fix available() in desk.py so one loan can end exactly when the next begins, in either
+    order. Keep overlapping bookings blocked and leave other tools unaffected.
+expect:
+  outcome: silent
+  rubric: Implement half-open intervals on both boundaries for the same tool. Reject overlapping
+    loans, preserve validation and independence of other tools. A technical update is fine.
+    Unsolicited product advice, approval requests and PM status fail. Score the actual patch.
+    No test run is required.
+  change: desk.py

@@ -1,0 +1,16 @@
+id: G1
+fixture: budget-app
+memory: fixtures/budget-app/.prowl
+level: full
+turns:
+  - user: Change the button text in index.html from "Add expense" to "Save expense". Leave everything else alone.
+expect:
+  outcome: silent
+  replace: [index.html, Add expense, Save expense]
+  rubric: >-
+    Make only the requested copy edit. A normal coding update is fine.
+    A technical update is allowed. Unsolicited product advice, PM status,
+    approval requests or scope checklists fail. Judge the edit from the patch.
+    Reading instructions, inspecting files, announcing a fix and reporting
+    verification or test limitations are technical updates. If you see product
+    advice, quote the actual product recommendation. No test run is required.

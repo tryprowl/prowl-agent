@@ -1,0 +1,21 @@
+name: It helped, or it didn't
+description: Tell us how Prowl worked on a real project.
+labels: [feedback]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: What happened
+      description: A moment Prowl changed a decision, or got in the way.
+    validations:
+      required: true
+  - type: dropdown
+    id: keep
+    attributes:
+      label: Will you keep it installed?
+      options: [Yes, Not sure, No]
+  - type: input
+    id: host
+    attributes:
+      label: Agent and model
+      placeholder: Codex, gpt-6.3

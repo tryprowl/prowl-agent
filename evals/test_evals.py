@@ -458,6 +458,26 @@ class HarnessTests(unittest.TestCase):
         for name in ("pm-init", "pm", "pm-next", "pm-review"):
             self.assertIn(f"`{name}", (plugin / f"commands/{name}.md").read_text())
 
+    def test_codex_plugin_matches_claude_plugin(self):
+        plugin = ROOT.parent
+        claude = json.loads((plugin / ".claude-plugin/plugin.json").read_text())
+        codex = json.loads((plugin / ".codex-plugin/plugin.json").read_text())
+        self.assertEqual(codex["version"], claude["version"])
+        hooks = json.loads((plugin / codex["hooks"]).read_text())["hooks"]["SessionStart"][0]["hooks"]
+        env = {"PLUGIN_ROOT": str(plugin), "PATH": "/usr/bin:/bin"}
+        parts = [subprocess.run(["sh", "-c", h["command"]], cwd=self.work, env=env, capture_output=True,
+                                text=True, check=True).stdout for h in hooks]
+        self.assertEqual("".join(p.split("\n\n", 1)[1] for p in parts), RULES.read_text())
+        # Codex previews hook output over about 2,500 tokens.
+        self.assertTrue(all(len(p) < 9000 for p in parts), [len(p) for p in parts])
+        for name in ("pm-init", "pm", "pm-next", "pm-review"):
+            text = (plugin / codex["skills"] / name / "SKILL.md").read_text()
+            self.assertIn(f"name: {name}\n", text)
+            self.assertIn(f"Run `{name}", text)
+        install(self.work)
+        self.assertEqual("".join(subprocess.run(["sh", "-c", h["command"]], cwd=self.work, env=env,
+                                                capture_output=True, text=True).stdout for h in hooks), "")
+
     def test_ambiguous_install_refused(self):
         path = self.work / "AGENTS.md"
         path.write_text("<!-- prowl-agent:start -->")

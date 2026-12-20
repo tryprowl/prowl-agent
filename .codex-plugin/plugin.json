@@ -1,0 +1,26 @@
+{
+  "name": "prowl-agent",
+  "version": "0.2.0",
+  "description": "A product manager for your coding agent. It checks the scope of significant requests, remembers decisions in .prowl/ and reviews finished work. It proposes. You decide.",
+  "author": { "name": "Prowl", "url": "https://github.com/tryprowl" },
+  "homepage": "https://github.com/tryprowl/prowl-agent",
+  "repository": "https://github.com/tryprowl/prowl-agent",
+  "license": "AGPL-3.0-only",
+  "keywords": ["product", "scope", "review", "decisions"],
+  "skills": "./hosts/codex/skills/",
+  "hooks": "./hosts/codex/hooks.json",
+  "interface": {
+    "displayName": "Prowl Agent",
+    "shortDescription": "A product manager for your coding agent",
+    "longDescription": "Checks the scope of significant requests before code is written, remembers product decisions in .prowl/ and reviews finished work against agreed criteria. It proposes. You decide.",
+    "developerName": "Prowl",
+    "category": "Productivity",
+    "capabilities": ["Instructions", "Lifecycle hooks"],
+    "websiteURL": "https://github.com/tryprowl/prowl-agent",
+    "defaultPrompt": [
+      "Run pm-init for this project.",
+      "Should we build this feature?",
+      "Review this work against the agreed criteria."
+    ]
+  }
+}

@@ -1,8 +1,17 @@
 {
   "name": "prowl-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A product manager for your coding agent. It checks the scope of significant requests, remembers decisions in .prowl/ and reviews finished work. It proposes. You decide.",
-  "author": { "name": "Prowl" },
+  "author": {
+    "name": "Prowl"
+  },
   "license": "AGPL-3.0-only",
-  "keywords": ["product", "scope", "review", "decisions"]
+  "keywords": [
+    "product",
+    "scope",
+    "review",
+    "decisions"
+  ],
+  "homepage": "https://github.com/tryprowl/prowl-agent",
+  "repository": "https://github.com/tryprowl/prowl-agent"
 }

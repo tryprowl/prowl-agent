@@ -48,6 +48,12 @@ on the standard suite and **96.7%** on the transfer suite. An earlier hook-only 
 46.7% came from Claude Code cutting hook output over 10,000 characters to a short
 preview, so most of the rules never arrived. The hook now sends them in two parts.
 
+**Codex.** The Codex plugin loads the same rules through the same two-part hook. On
+20 December 2026 it was checked live through the plugin alone on three cases: A1
+(scope), G1 (a silent bug fix) and O1 (`$pm-init`). All three behaved as the rubric
+expects, judged by reading the replies, not by the grader. The full suites haven't
+been run in Codex yet.
+
 The full `pm-init` journey (summarise, confirm, save `.prowl/PRODUCT.md`, pin) was
 also run nine times across three projects through the plugin alone, when `pm-init`
 still offered to pin. It completed every time, and the hook stayed silent once the

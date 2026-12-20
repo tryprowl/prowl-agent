@@ -5,7 +5,7 @@
   "author": { "name": "Prowl", "url": "https://github.com/tryprowl" },
   "homepage": "https://github.com/tryprowl/prowl-agent",
   "repository": "https://github.com/tryprowl/prowl-agent",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "keywords": ["product", "scope", "review", "decisions"],
   "skills": "./hosts/codex/skills/",
   "hooks": "./hosts/codex/hooks.json",

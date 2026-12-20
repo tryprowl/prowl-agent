@@ -32,4 +32,4 @@ Open an issue first and describe the decision it would improve. Small, measurabl
 
 ## Licence
 
-By contributing you agree your work is released under the GNU Affero General Public License v3.0.
+By contributing you agree your work is released under the MIT License.

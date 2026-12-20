@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-257de0?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/Codex-plugin-257de0?style=flat-square" alt="Codex plugin">
   <img src="https://img.shields.io/badge/evals-96%25%20vs%2037%25-257de0?style=flat-square" alt="Evals: 96% with Prowl, 37% without">
-  <img src="https://img.shields.io/badge/licence-AGPL--3.0-59636e?style=flat-square" alt="AGPL-3.0 licence">
+  <img src="https://img.shields.io/badge/licence-MIT-59636e?style=flat-square" alt="MIT licence">
 </p>
 
 <p align="center">
@@ -228,5 +228,4 @@ simple fix, missed an over-built feature or accepted unfinished work.
 
 ## Licence
 
-Copyright © 2026 Prowl Agent contributors. Licensed under the
-[GNU Affero General Public License v3.0](LICENSE).
+Copyright © 2026 Prowl Agent contributors. Licensed under the [MIT License](LICENSE).

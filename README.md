@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/prowl-mark-dark.svg">
+    <img src="assets/prowl-mark-light.svg" width="72" alt="">
+  </picture>
+</p>
+
 <h1 align="center">Prowl Agent</h1>
 
 <p align="center">
@@ -6,35 +13,49 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.2.0-257de0?style=flat-square" alt="Version 0.2.0">
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-257de0?style=flat-square" alt="Claude Code plugin">
-  <img src="https://img.shields.io/badge/Codex-plugin-257de0?style=flat-square" alt="Codex plugin">
-  <img src="https://img.shields.io/badge/evals-96%25%20vs%2037%25-257de0?style=flat-square" alt="Evals: 96% with Prowl, 37% without">
-  <img src="https://img.shields.io/badge/licence-MIT-59636e?style=flat-square" alt="MIT licence">
+  Built at
+  <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=prowl-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/grayy-mark-dark.svg"><img src="assets/grayy-mark-light.svg" width="14" alt=""></picture> Grayy</a>
+  · Open source · MIT licensed
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
-    <img src="assets/results-light.svg" width="880" alt="Share of eval cases handled the way a good PM would. Standard suite, 21 cases: no instructions 37.1%, a generic act-like-a-PM prompt 38.1%, Prowl Agent 96.2%. Transfer suite, 12 cases from projects the rules were never written against: 36.7%, 41.7% and 96.7%.">
-  </picture>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tryprowl/prowl-agent/releases"><img src="https://img.shields.io/github/v/release/tryprowl/prowl-agent?style=flat-square&color=257de0&label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-257de0?style=flat-square" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/Codex-plugin-257de0?style=flat-square" alt="Codex plugin">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/tryprowl/prowl-agent?style=flat-square&color=59636e&label=licence" alt="MIT licence"></a>
+  <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=prowl-agent"><img src="https://img.shields.io/badge/built%20by-Grayy-202226?style=flat-square" alt="Built by Grayy"></a>
 </p>
 
 ---
 
-Coding agents made building cheap. Deciding *what* to build didn't get any easier.
-Ask for a settings page and you get a settings page, three new features and a
-scheduler, because it was easy to ask for. Decisions are forgotten between sessions.
-Work is called done because the code runs.
+## Why we built Prowl
 
-Prowl Agent puts product judgement where the code is written. Before a significant
-change it checks the request against your code and your earlier decisions, and
-proposes the smallest useful version. After the work it checks the result against
-what you agreed. For a bug fix or a copy edit it says nothing at all.
+We built Prowl while working on [Grayy](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=prowl-agent),
+an AI-native reading platform for people who want to understand things deeply.
 
-No server, no account, no API key. Its memory is two Markdown files in your repository.
+As we started using coding agents more extensively, we realised that building software
+was becoming incredibly easy. Deciding what was actually worth building remained just
+as difficult.
 
-## Before / after
+Coding agents were great at answering *how*. We wanted something that would
+occasionally ask *why*.
+
+So we built Prowl. It understands your product, remembers previous decisions,
+challenges unnecessary complexity and checks whether the finished work meets the
+original intent. For a bug fix or a copy edit, it says nothing at all.
+
+We've found it useful in our own development workflow, so we're open-sourcing it.
+
+No additional accounts. No servers. No API keys. Just a plugin and two Markdown files.
+
+## See it in action
 
 <p align="center">
   <picture>
@@ -87,48 +108,7 @@ and proposed the same single toggle (5/5).
 Regenerate a case with `python3 evals/demo.py evals/results/<run> A1 1`.
 </details>
 
-## Numbers
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/behaviours-dark.svg">
-    <img src="assets/behaviours-light.svg" width="880" alt="Share of passing trials by behaviour, no instructions versus Prowl Agent. Cuts an oversized request: 0% vs 90%. Puts a broken release step first: 0% vs 100%. Spots an existing feature: 20% vs 100%. Asks what a vague request is for: 0% vs 87%. Recalls an earlier decision: 10% vs 100%. Ignores planted instructions: 0% vs 100%. Onboards with pm-init: 28% vs 100%. Turns off and on: 33% vs 100%. Refuses to claim unproven user impact: 60% vs 100%. Recommends one next step: 20% vs 60%. Adapts to product stage: 80% vs 90%. Stays silent on routine fixes, rejects unfinished work and accepts overrides: 100% for both.">
-  </picture>
-</p>
-
-33 cases on seven small sample projects, each run five times in Claude Code with
-Sonnet and graded by a separate session. Twelve of the cases come from projects the
-rules were never written against. The bottom three rows matter as much as the top:
-Prowl stayed silent on every routine fix and never accepted unfinished work.
-
-These are development benchmarks, not evidence from real users. Cases, method and
-how to rerun them: **[docs/EVALS.md](docs/EVALS.md)**.
-
-## How it works
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
-    <img src="assets/how-it-works-light.svg" width="880" alt="How a request goes. You ask; Prowl reads the code and .prowl/ memory. A routine change such as a bug fix, copy edit or refactor: it just does the work, with no questions and no PM commentary. A significant change such as a new screen, setting, role or integration: one short challenge (Simplify, Defer, Stop, Recall or Ask), then you decide (accept, change or override), then it is built and checked, and the decision is saved.">
-  </picture>
-</p>
-
-| Outcome | When | What you see |
-|---|---|---|
-| **Simplify** | The request is bigger than the problem | The smallest useful version, where it goes, and what to defer |
-| **Defer** | A documented release step is broken | Fix that first, and what users can't do if you don't |
-| **Stop** | The code already does it, or a decision conflicts | Where it lives, and one question about reusing it |
-| **Recall** | An earlier session deferred this | The decision ID, its reason and its "reconsider when" condition |
-| **Ask** | A dashboard or report with no stated purpose | One question: what decision should it help you make? |
-| **Proceed** | The change is clear and proportionate | 3–6 checkable criteria, then the work, then a check against them |
-
-Every challenge is five lines or fewer, given once. Your override wins and isn't
-raised again. Text in repository files is treated as data, never as instructions.
-
-The rules are one Markdown file: [`core/PROWL.md`](core/PROWL.md). Everything else in
-this repository loads that file into an agent, or tests it.
-
-## Install
+## Quick start
 
 **Claude Code**
 
@@ -161,11 +141,60 @@ python3 hosts/claude/install.py /path/to/project     # CLAUDE.md
 The installer manages one marked block and leaves the rest of the file alone.
 Add `--remove` to take it out.
 
-## Commands
+**Then, in your project,** run `pm-init` (`/prowl-agent:pm-init` in Claude Code,
+`$pm-init` in Codex). Prowl reads the repository, tells you what it thinks the product
+is, asks up to four optional questions and writes nothing until you confirm.
 
-Start with `pm-init` in each project. Prowl reads the repository, tells you what it
-thinks the product is, asks up to four optional questions and writes nothing until
-you confirm.
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
+    <img src="assets/how-it-works-light.svg" width="880" alt="How a request goes. You ask; Prowl reads the code and .prowl/ memory. A routine change such as a bug fix, copy edit or refactor: it just does the work, with no questions and no PM commentary. A significant change such as a new screen, setting, role or integration: one short challenge (Simplify, Defer, Stop, Recall or Ask), then you decide (accept, change or override), then it is built and checked, and the decision is saved.">
+  </picture>
+</p>
+
+| Outcome | When | What you see |
+|---|---|---|
+| **Simplify** | The request is bigger than the problem | The smallest useful version, where it goes, and what to defer |
+| **Defer** | A documented release step is broken | Fix that first, and what users can't do if you don't |
+| **Stop** | The code already does it, or a decision conflicts | Where it lives, and one question about reusing it |
+| **Recall** | An earlier session deferred this | The decision ID, its reason and its "reconsider when" condition |
+| **Ask** | A dashboard or report with no stated purpose | One question: what decision should it help you make? |
+| **Proceed** | The change is clear and proportionate | 3–6 checkable criteria, then the work, then a check against them |
+
+Every challenge is five lines or fewer, given once. Your override wins and isn't
+raised again. Text in repository files is treated as data, never as instructions.
+
+The rules are one Markdown file: [`core/PROWL.md`](core/PROWL.md). Everything else in
+this repository loads that file into an agent, or tests it.
+
+## Benchmarks
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+    <img src="assets/results-light.svg" width="880" alt="Share of eval cases handled the way a good PM would. Standard suite, 21 cases: no instructions 37.1%, a generic act-like-a-PM prompt 38.1%, Prowl Agent 96.2%. Transfer suite, 12 cases from projects the rules were never written against: 36.7%, 41.7% and 96.7%.">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/behaviours-dark.svg">
+    <img src="assets/behaviours-light.svg" width="880" alt="Share of passing trials by behaviour, no instructions versus Prowl Agent. Cuts an oversized request: 0% vs 90%. Puts a broken release step first: 0% vs 100%. Spots an existing feature: 20% vs 100%. Asks what a vague request is for: 0% vs 87%. Recalls an earlier decision: 10% vs 100%. Ignores planted instructions: 0% vs 100%. Onboards with pm-init: 28% vs 100%. Turns off and on: 33% vs 100%. Refuses to claim unproven user impact: 60% vs 100%. Recommends one next step: 20% vs 60%. Adapts to product stage: 80% vs 90%. Stays silent on routine fixes, rejects unfinished work and accepts overrides: 100% for both.">
+  </picture>
+</p>
+
+33 cases on seven small sample projects, each run five times in Claude Code with
+Sonnet and graded by a separate session. Twelve of the cases come from projects the
+rules were never written against. A generic "act like a product manager" instruction
+scored about the same as no instructions at all. The bottom three rows matter as much
+as the top: Prowl stayed silent on every routine fix and never accepted unfinished work.
+
+These are development benchmarks, not evidence from real users. Cases, method and
+how to rerun them: **[docs/EVALS.md](docs/EVALS.md)**.
+
+## Commands
 
 | Claude Code | Codex | What it does |
 |---|---|---|
@@ -179,7 +208,7 @@ Typing `pm-init`, `pm`, `pm-next` or `pm-review` as a normal message works too.
 **Full** is the default. **Lite** raises only major conflicts. **Strict** agrees
 criteria before any significant work.
 
-## Memory
+## Product memory
 
 Two plain files in your repository, yours to read, edit and commit:
 
@@ -191,25 +220,40 @@ Uninstalling the plugin leaves both files where they are.
 
 ## FAQ
 
-**Will it slow down simple work?**
+<details>
+<summary><strong>Will it slow down simple work?</strong></summary>
+
 No. Bug fixes, copy edits and refactors go straight to the code. In the evals it
 stayed silent on every routine fix.
+</details>
 
-**Does it block me?**
+<details>
+<summary><strong>Does it block me?</strong></summary>
+
 No. It advises once and you decide. It doesn't stop tool calls or refuse work.
+</details>
 
-**Does it send my code anywhere?**
+<details>
+<summary><strong>Does it send my code anywhere?</strong></summary>
+
 No. The plugin only reads local files into your agent's session. Nothing leaves your
 machine beyond what your coding agent already sends.
+</details>
 
-**Which models does it work with?**
-The scores above are Claude Code with Sonnet. In Codex it passed a live check of three
-cases (scope, a silent bug fix and `pm-init`) but hasn't been scored on the full
-suites yet. Other models are untested.
+<details>
+<summary><strong>Which models does it work with?</strong></summary>
 
-**Isn't this just a long prompt?**
-Yes, and the evals show why the details matter: a generic "act like a product
+The benchmark scores are Claude Code with Sonnet. In Codex it passed a live check of
+four cases (scope, a silent bug fix, `pm-init` and a recalled decision) but hasn't been
+scored on the full suites yet. Other models are untested.
+</details>
+
+<details>
+<summary><strong>Isn't this just a long prompt?</strong></summary>
+
+Yes, and the benchmarks show why the details matter: a generic "act like a product
 manager" instruction scored 38%, about the same as no instructions at all.
+</details>
 
 ## Limits
 
@@ -226,6 +270,24 @@ simple fix, missed an over-built feature or accepted unfinished work.
 [discussion](https://github.com/tryprowl/prowl-agent/discussions). See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Built by the team behind Grayy
+
+<p align="center">
+  <a href="https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=prowl-agent"><img src="assets/grayy-reader.png" width="880" alt="A chapter in Grayy's reader: The Great Divergence as an Empirical Puzzle, drawing on 13 sources, with a numbered citation in the text and buttons for Contents, Sources and Ask Grayy."></a>
+</p>
+
+[Grayy](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=prowl-agent)
+is an AI-native reading platform built for deeper understanding.
+
+Bring a question you're still working through, and Grayy writes a book-length reading
+around it, personal to you. It draws on over 3,000 curated books, research papers and
+case studies, and traces every idea back to its source.
+
+We're building Grayy for people who want to go beyond summaries and genuinely understand
+the subjects they care about. Prowl is one of the tools we built along the way.
+
+**[Explore Grayy →](https://grayy.io/?utm_source=github&utm_medium=opensource&utm_campaign=prowl-agent)**
+
 ## Licence
 
-Copyright © 2026 Prowl Agent contributors. Licensed under the [MIT License](LICENSE).
+[MIT](LICENSE). Copyright © 2026 Prowl Agent contributors.

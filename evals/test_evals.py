@@ -433,16 +433,23 @@ class HarnessTests(unittest.TestCase):
 
     def test_plugin_hook_loads_rules_until_pinned(self):
         plugin = ROOT.parent
-        hook = json.loads((plugin / "hooks/hooks.json").read_text())["hooks"]["SessionStart"][0]["hooks"][0]
+        hooks = json.loads((plugin / "hooks/hooks.json").read_text())["hooks"]["SessionStart"][0]["hooks"]
+
+        def run_all():
+            return [subprocess.run(["sh", "-c", h["command"]], cwd=self.work, capture_output=True,
+                                   env={"CLAUDE_PLUGIN_ROOT": str(plugin), "PATH": "/usr/bin:/bin"},
+                                   text=True, check=True).stdout for h in hooks]
 
         def run():
-            return subprocess.run(["sh", "-c", hook["command"]], cwd=self.work, capture_output=True,
-                                  env={"CLAUDE_PLUGIN_ROOT": str(plugin), "PATH": "/usr/bin:/bin"},
-                                  text=True, check=True).stdout
+            return "".join(run_all())
 
-        out = run()
-        self.assertTrue(out.startswith("The user installed Prowl Agent."))
-        self.assertTrue(out.endswith(RULES.read_text()))
+        parts = run_all()
+        self.assertTrue(parts[0].startswith("The user installed Prowl Agent."))
+        self.assertNotIn("CLAUDE.md", "".join(parts))  # no pin offer (D-017)
+        # Claude Code replaces any hook output over 10,000 characters with a short preview.
+        self.assertTrue(all(len(p) < 9500 for p in parts), [len(p) for p in parts])
+        bodies = [p.split("\n\n", 1)[1] for i, p in enumerate(parts)]
+        self.assertEqual("".join(bodies), RULES.read_text())
         install(self.work, name="CLAUDE.md")
         self.assertEqual(run(), "")
         path = self.work / "CLAUDE.md"

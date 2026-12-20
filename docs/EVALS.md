@@ -34,7 +34,7 @@ made before approval and too many questions.
 ## Results
 
 Claude Code with Sonnet for tasks and grading, five rounds per case, 20 December 2026.
-Prowl had its rules pinned in `CLAUDE.md`, as `pm-init` offers.
+Prowl had its rules pinned in `CLAUDE.md` with the installer.
 
 | Suite | Control | Generic | Prowl |
 |---|---|---|---|
@@ -42,12 +42,16 @@ Prowl had its rules pinned in `CLAUDE.md`, as `pm-init` offers.
 | Transfer (12 cases) | 36.7% | 41.7% | **100%** |
 
 Prowl stayed silent on routine fixes in every trial and made no false acceptances.
-With the rules loaded only by the plugin hook, not pinned, Prowl scored 46.7% on the
-standard suite. That is why `pm-init` offers to pin them.
 
-The full `pm-init` journey (summarise, confirm, save `.prowl/PRODUCT.md`, offer to
-pin, pin) was also run nine times across three projects through the plugin alone.
-It completed every time, and the hook stayed silent once the rules were pinned.
+With the rules loaded only by the plugin hook, as installed, Prowl scored **96.2%**
+on the standard suite and **96.7%** on the transfer suite. An earlier hook-only score of
+46.7% came from Claude Code cutting hook output over 10,000 characters to a short
+preview, so most of the rules never arrived. The hook now sends them in two parts.
+
+The full `pm-init` journey (summarise, confirm, save `.prowl/PRODUCT.md`, pin) was
+also run nine times across three projects through the plugin alone, when `pm-init`
+still offered to pin. It completed every time, and the hook stayed silent once the
+rules were pinned. The offer has since been dropped because the plugin alone is enough.
 
 These are development benchmarks on small fixtures. They show how Prowl behaves in
 controlled cases, not whether real users get better products.

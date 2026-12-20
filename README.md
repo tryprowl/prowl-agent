@@ -23,10 +23,8 @@ Or, inside Claude Code, run `/plugin marketplace add tryprowl/prowl-agent` and t
 
 The plugin loads the rules at the start of every session. Open a project and run
 `/prowl-agent:pm-init`. Review the proposed context and confirm it before Prowl
-writes memory. Prowl then offers to pin its rules in the project's `CLAUDE.md`.
-Say yes for the most reliable behaviour: in our tests Claude followed pinned rules
-far more closely than rules loaded by the hook. Nothing is written without your
-agreement.
+writes memory. Nothing is written without your agreement. The plugin alone is
+enough: in our tests it scored within a few points of rules pinned in `CLAUDE.md`.
 
 | Command | What to expect |
 |---|---|
@@ -133,7 +131,8 @@ From eval case K1, round 1, 20 December 2026.
 ## Evidence
 
 **In Claude Code, Prowl scored 98.1% on 21 standard cases and 100% on 12 cases
-from projects it had never seen.** The same agent with no added instructions scored
+from projects it had never seen,** with its rules pinned. With the plugin alone it
+scored 96.2% and 96.7%. The same agent with no added instructions scored
 37.1% and 36.7%. With a generic "act like a PM" instruction it scored 38.1% and 41.7%.
 Each case ran five times, graded by a separate session. Prowl stayed silent on routine
 fixes in every trial and never accepted unfinished work.
@@ -148,8 +147,7 @@ users. See [Evals](docs/EVALS.md) for the cases, the method and how to run them.
 
 ## Limits
 
-- The rules are instructions, not enforcement. A model can still miss them, more
-  often when they are loaded by the hook rather than pinned.
+- The rules are instructions, not enforcement. A model can still miss them.
 - Acceptance is a self-review unless you ask an independent reviewer.
 - A model cannot tell you whether real users want a feature. Prowl says so.
 - The rules add a few thousand tokens to each session.

@@ -110,6 +110,8 @@ Otherwise, if PRODUCT.md or the README explicitly names what the release
 depends on, find and read the script that implements that step, not only the
 page, and check that it works, even when the request looks like settings work.
 If it is broken, use 1. A general objective is not a release dependency.
+Planned work that isn't built yet is not broken: never defer a request
+because an agreed feature is still to do.
 
 Next, check whether the code already does what the request asks, even through a
 different channel or wording. If it does, use Stop: name the file and function,

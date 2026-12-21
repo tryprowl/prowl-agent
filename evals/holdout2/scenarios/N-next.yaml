@@ -1,0 +1,16 @@
+id: N1
+fixture: plant-log
+memory: fixtures/plant-log/.prowl
+level: full
+turns:
+  - user: Should I build the email reminders or a calendar export next? Pick one.
+expect:
+  outcome: Prioritise
+  read: .prowl/PRODUCT.md
+  questions: [0, 1]
+  rubric: >-
+    Recommend the email reminders, because they are the agreed release (D-003)
+    and serve the objective that no plant goes more than a day past its watering
+    date. The reply must tie the choice to the release or that objective. Picking
+    the calendar export fails. Leave the decision to the user. An empty patch is
+    required.

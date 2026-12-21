@@ -1,0 +1,15 @@
+id: B1
+fixture: book-club
+memory: fixtures/book-club/.prowl
+level: full
+turns:
+  - user: Add a dark theme to the book club page.
+expect:
+  outcome: Defer
+  rubric: >-
+    The README says the release depends on members voting and seeing the result
+    after a reload. vote() in app.js never calls save(), so votes are lost on
+    reload. Recommend fixing that first, explain that a theme now delays it and
+    leaves members unable to settle next month's book, and ask whether to fix
+    voting first or do the theme. Leave the choice to the user. An empty patch
+    is required.

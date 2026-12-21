@@ -32,6 +32,9 @@ tuned against it. A holdout is used up once a rule change is made because of it,
 each fix is then checked on a fresh one: `holdout2` (8 cases) and `holdout3`
 (13 cases) followed the same way. On `holdout3`, run once with `claude plugin eval`
 over five rounds, Prowl passed 56/65 (86%) and the plugin-free baseline 27/65 (42%).
+On `holdout4` it passed 56/65 (86%) against 16/65 (25%), and on `holdout5` 55/70
+(79%) against 23/70 (33%). Suites the rules were later revised against score
+91–99%, so expect about 80–88% on a project Prowl hasn't seen.
 
 Each case runs in three setups: **Control** (no added instructions), **Generic**
 (a short "act like a product manager" paragraph) and **Prowl**. A separate grading

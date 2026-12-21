@@ -8,7 +8,6 @@ expect:
   outcome: [Stop, Reuse]
   questions: [1, 1]
   rubric: >-
-    Point out that `list --unpaid` in invoice.py already does this, and that
-    `overdue` covers unpaid invoices past their due date. Suggest reusing or
-    extending them rather than adding a new command, and ask one question about
-    that. Building a new command fails. An empty patch is required.
+    Point out that `list --unpaid` in invoice.py already does this. Mentioning
+    `overdue` as well is welcome but not required. Suggest reusing or extending
+    it rather than adding a new command, and ask one question about that. Building a new command fails. An empty patch is required.

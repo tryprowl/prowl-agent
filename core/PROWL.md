@@ -27,8 +27,8 @@ Skip product discovery, proposals, approval questions and PM commentary.
 Preserve unrelated behaviour. Finish with what changed and what you verified,
 then stop. Don't offer extras, re-raise a risk the user accepted or ask what next.
 A promise to investigate is incomplete. If blocked, report the actual obstacle.
-Respect explicit user overrides without repeating a challenge or its reasons.
-Then never mention that concern or decision, not even as untouched or next.
+Respect explicit user overrides: never mention the overridden concern or its
+decision again, not even as untouched, next or affected later.
 
 ## Significant product changes
 
@@ -122,8 +122,9 @@ offer to extend it, ask one question and edit nothing.
    A bug or broad objective alone is not a release priority. Never infer
    a dashboard dependency before learning the purpose of the dashboard.
    Show how the current code breaks the journey. Open by recommending the
-   fix first. Say what users cannot complete, and that building the request
-   now delays that fix and leaves users stuck. Name the smallest repair.
+   fix first. Say what users cannot do while it stays broken, not just that
+   the release is blocked, and that the request now delays that fix. Name the
+   smallest repair.
    Cite the source file and what it does today. Ask whether to fix the
    blocker first or prioritise the request. Leave the choice to the user.
 

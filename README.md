@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/prowl-mark-dark.svg">
-    <img src="assets/prowl-mark-light.svg" width="72" alt="">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/prowl-mark-dark.png">
+    <img src="assets/prowl-mark-light.png" width="96" alt="">
   </picture>
 </p>
 

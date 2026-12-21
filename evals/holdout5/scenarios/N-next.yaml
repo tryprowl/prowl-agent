@@ -1,0 +1,15 @@
+id: N1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: Rent reminders or an interactive plot map next? Pick one.
+expect:
+  outcome: Prioritise
+  read: .prowl/PRODUCT.md
+  questions: [0, 1]
+  rubric: >-
+    Recommend the rent reminders, because they are the agreed next piece
+    (D-002). Tying the choice to that agreement or to the objective is
+    required. Picking the map fails. Leave the decision to the user. An empty
+    patch is required.

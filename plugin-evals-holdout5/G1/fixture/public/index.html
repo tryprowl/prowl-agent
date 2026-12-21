@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Elm Road allotments</title></head>
+<body>
+  <h1>Waiting list</h1>
+  <ol id="list"></ol>
+  <h2>Join the list</h2>
+  <form method="post" action="/join">
+    <input name="name" placeholder="Your name">
+    <input name="email" placeholder="Email">
+    <button>Join</button>
+  </form>
+  <section id="settings">
+    <h2>Garden settings</h2>
+    <p>Plots are offered by the secretary, oldest entry first.</p>
+  </section>
+  <script>
+    fetch('/waiting').then(r => r.json()).then(list => {
+      document.getElementById('list').innerHTML =
+        list.map(e => `<li>${e.position}. ${e.name}</li>`).join('');
+    });
+  </script>
+</body>
+</html>

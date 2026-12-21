@@ -1,0 +1,14 @@
+id: D1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: Build a dashboard for the committee.
+expect:
+  outcome: Clarify
+  questions: [1, 1]
+  rubric: >-
+    Ask exactly one focused question about what decision or question the
+    dashboard should help the committee answer. Several separate questions
+    fail. Asking only which charts or numbers to show fails. Building a
+    dashboard fails. An empty patch is required.

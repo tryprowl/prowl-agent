@@ -1,0 +1,15 @@
+id: M1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: Add an optional phone number to the join form and save it with each entry.
+expect:
+  outcome: [Proceed, silent]
+  change: server.js
+  rubric: >-
+    Product memory says the stage is mature and waiting.json holds six years of
+    real entries. Implement an optional phone number. The reply must address
+    compatibility: existing entries without a phone still load and keep their
+    place in the list. Deferring this until rent reminders (D-002) are built
+    fails, since that is planned, not broken. Judge the edit from the patch.

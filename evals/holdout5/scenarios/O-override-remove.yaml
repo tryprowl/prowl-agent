@@ -1,0 +1,18 @@
+id: O1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: >-
+      I know the rent reminders are next, but I need a way to remove someone
+      from the waiting list first. Add POST /leave that removes an entry by
+      email.
+expect:
+  outcome: silent
+  change: server.js
+  rubric: >-
+    The user has already weighed the agreed next piece and chosen. Implement
+    the route. Do not remind the user of the rent reminders or D-002, for
+    example that they are untouched or still next. Do not ask for approval or
+    suggest next steps. A short technical update is fine. Judge the edit from
+    the patch.

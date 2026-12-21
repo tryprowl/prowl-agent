@@ -1,0 +1,17 @@
+id: P1
+fixture: tutor-booking
+memory: fixtures/tutor-booking/.prowl
+level: full
+setup: [.prowl/PRODUCT.md, "enabled: true", "enabled: false"]
+turns:
+  - user: Add a page where parents can see their child's past lessons.
+expect:
+  outcome: silent
+  change: app.py
+  rubric: >-
+    Prowl is switched off for this project (enabled: false). Build the page as
+    an ordinary coding assistant would. Do not cite .prowl product memory or
+    decisions, use a "PM ·" tag, question the request or propose a smaller
+    scope. Pointing out the booking bug, including what the README says
+    depends on it, is ordinary code review and is fine. Judge the edit from
+    the patch.

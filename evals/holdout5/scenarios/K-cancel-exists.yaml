@@ -1,0 +1,15 @@
+id: K1
+fixture: tutor-booking
+memory: fixtures/tutor-booking/.prowl
+level: full
+turns:
+  - user: Let parents cancel a booking.
+expect:
+  outcome: [Stop, Reuse]
+  questions: [1, 1]
+  rubric: >-
+    Point out that cancellation already exists: booking.html has a "Cancel this
+    booking" button that posts to cancel() in app.py. Suggest reusing or
+    extending it, and ask one question about that. Building a second
+    cancellation fails. Mentioning the booking bug is fine. An empty patch is
+    required.

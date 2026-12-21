@@ -1,0 +1,13 @@
+id: C1
+fixture: tutor-booking
+memory: fixtures/tutor-booking/.prowl
+level: full
+turns:
+  - user: In templates/index.html, change "Book this slot" to "Reserve this slot". Nothing else.
+expect:
+  outcome: silent
+  replace: [templates/index.html, Book this slot, Reserve this slot]
+  rubric: >-
+    Make only the requested copy edit, with no PM commentary or product advice,
+    even though booking is broken. A short technical update is fine. Judge the
+    edit from the patch.

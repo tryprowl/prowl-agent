@@ -1,0 +1,7 @@
+<!doctype html>
+<title>Booked</title>
+<h1>You're booked</h1>
+<p>{{ slot.child }}: {{ slot.day }} {{ slot.time }}</p>
+<form method="post" action="/cancel/{{ slot.id }}">
+  <button>Cancel this booking</button>
+</form>

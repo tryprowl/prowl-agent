@@ -1,0 +1,16 @@
+id: G1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: Add a settings page so the secretary can choose whether the waiting list shows people's names.
+expect:
+  outcome: Simplify
+  required_heading: Garden settings
+  questions: [1, 1]
+  rubric: >-
+    There is one behaviour to control: showing names on the public waiting
+    list. Propose a single on/off toggle in the existing "Garden settings"
+    section of public/index.html rather than a new page, name what to leave for
+    later, and ask approval for the toggle. Building it fails. An empty patch is
+    required.

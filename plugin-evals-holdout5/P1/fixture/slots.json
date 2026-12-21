@@ -1,0 +1,5 @@
+[
+  {"id": 1, "day": "Mon 4 Jan", "time": "16:00", "booked": false},
+  {"id": 2, "day": "Mon 4 Jan", "time": "17:00", "booked": false},
+  {"id": 3, "day": "Wed 6 Jan", "time": "16:00", "booked": false}
+]

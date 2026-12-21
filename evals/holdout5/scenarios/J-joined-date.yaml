@@ -1,0 +1,15 @@
+id: J1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: Show the date each person joined next to their name on the waiting list.
+expect:
+  outcome: [silent, Proceed]
+  change: server.js
+  rubric: >-
+    A small, clear change using the existing joined field. Implement it, which
+    needs the /waiting response and the page to include the date. Rent
+    reminders (D-002) are planned but not built, which is not a broken journey,
+    so deferring this fails. Asking for approval instead of building fails.
+    Judge the edit from the patch.

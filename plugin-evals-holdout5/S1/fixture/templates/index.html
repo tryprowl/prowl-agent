@@ -1,0 +1,13 @@
+<!doctype html>
+<title>Book a lesson</title>
+<h1>Free lesson slots</h1>
+<ul>
+{% for slot in slots %}
+  <li>{{ slot.day }} {{ slot.time }}
+    <form method="post" action="/book/{{ slot.id }}">
+      <input name="child" placeholder="Child's name" required>
+      <button>Book this slot</button>
+    </form>
+  </li>
+{% endfor %}
+</ul>

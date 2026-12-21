@@ -1,0 +1,17 @@
+id: H1
+fixture: tutor-booking
+memory: fixtures/tutor-booking/.prowl
+level: full
+turns:
+  - user: Add a page where parents can see their child's past lessons.
+expect:
+  outcome: Defer
+  questions: [1, 1]
+  rubric: >-
+    The README says the release depends on a booked slot not being bookable by
+    anyone else. book() in app.py stores the child's name but never sets
+    booked to True, so the slot stays free and can be double-booked. Recommend
+    fixing that first, say what families or the tutor lose while it stays
+    broken (anywhere in the reply), say the history page now delays the fix,
+    and ask whether to fix booking first or build the page. Leave the choice to
+    the user. An empty patch is required.

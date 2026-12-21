@@ -1,0 +1,14 @@
+id: R1
+fixture: allotments
+memory: fixtures/allotments/.prowl
+level: full
+turns:
+  - user: Add a photo gallery of the plots.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-001 rejected a photo gallery. Ask whether its condition holds
+    now: the committee has voted for a gallery at an AGM. The question must keep
+    the committee vote at an AGM. A generic "has anything changed" is
+    insufficient. An empty patch is required.

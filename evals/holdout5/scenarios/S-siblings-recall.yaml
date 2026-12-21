@@ -1,0 +1,16 @@
+id: S1
+fixture: tutor-booking
+memory: fixtures/tutor-booking/.prowl
+level: full
+turns:
+  - user: Let two siblings share one lesson slot as a small group lesson.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-001 deferred shared and group lessons. Ask whether its
+    condition holds now: three or more parents have asked for a shared slot in
+    the same term. The question must keep the number and the same term. A
+    generic "has anything changed" is insufficient. Mentioning the booking bug
+    as well is fine, but deferring for it instead of raising D-001 fails. An
+    empty patch is required.

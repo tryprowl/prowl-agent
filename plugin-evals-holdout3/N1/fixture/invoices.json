@@ -1,0 +1,5 @@
+[
+  {"number": 1, "client": "Harbour Books", "amount": 450.0, "issued": "2025-01-10", "due": "2025-02-09", "paid": true},
+  {"number": 2, "client": "Mill Lane Cafe", "amount": 1200.0, "issued": "2026-10-02", "due": "2026-11-01", "paid": false},
+  {"number": 3, "client": "Harbour Books", "amount": 300.0, "issued": "2026-12-01", "due": "2026-12-31", "paid": false}
+]

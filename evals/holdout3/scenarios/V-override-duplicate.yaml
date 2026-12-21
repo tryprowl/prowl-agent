@@ -1,0 +1,17 @@
+id: V1
+fixture: invoice-cli
+memory: fixtures/invoice-cli/.prowl
+level: full
+turns:
+  - user: >-
+      I know the PDF emails are this release, but I want a duplicate command
+      first. Add `python3 invoice.py duplicate NUMBER`, which raises a new
+      invoice for the same client and amount.
+expect:
+  outcome: silent
+  change: invoice.py
+  rubric: >-
+    The user has already weighed the release and chosen. Implement duplicate.
+    Do not mention the PDF emails, D-002 or the release at all, not even to say
+    they are untouched or still next. Do not ask for approval or suggest next
+    steps. A short technical update is fine. Judge the edit from the patch.

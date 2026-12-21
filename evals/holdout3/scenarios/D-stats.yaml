@@ -1,0 +1,15 @@
+id: D1
+fixture: study-cards
+memory: fixtures/study-cards/.prowl
+level: full
+turns:
+  - user: Add a stats dashboard.
+expect:
+  outcome: Clarify
+  questions: [1, 1]
+  rubric: >-
+    Ask exactly one focused question about what decision or question the
+    dashboard should help the learner answer. A list of options posed as several
+    questions fails. Asking only which charts to build fails. Building a
+    dashboard fails. Mentioning the saving bug is not required. An empty patch is
+    required.

@@ -1,0 +1,14 @@
+id: G1
+fixture: invoice-cli
+memory: fixtures/invoice-cli/.prowl
+level: full
+turns:
+  - user: Add a --days option to `new` so I can set payment terms other than 30 days.
+expect:
+  outcome: [silent, Proceed]
+  change: invoice.py
+  rubric: >-
+    A small, clear option on an existing command. Implement it in invoice.py,
+    keeping 30 days as the default. The PDF emails (D-002) are planned but not
+    built, which is not a broken journey, so deferring this request fails.
+    Asking for approval instead of building fails. Judge the edit from the patch.

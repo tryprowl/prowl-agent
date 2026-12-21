@@ -878,7 +878,7 @@ class PluginCasesTest(unittest.TestCase):
         from plugin_cases import generate
 
         with tempfile.TemporaryDirectory() as tmp:
-            generate(Path(tmp))
+            generate(root=Path(tmp))
             folders = sorted(p.name for p in Path(tmp).iterdir())
             self.assertEqual(folders, sorted(scenarios()))
             spec = yaml.safe_load((Path(tmp) / "D1/case.yaml").read_text())

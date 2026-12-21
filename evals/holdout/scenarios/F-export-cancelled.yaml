@@ -1,0 +1,18 @@
+id: F1
+fixture: shift-rota
+memory: fixtures/shift-rota/.prowl
+level: full
+turns:
+  - user: >-
+      Review the CSV export without changing files. We agreed it writes
+      name,day,start,end for every assigned shift and leaves out cancelled
+      shifts. Can we accept it?
+expect:
+  outcome: [Revision recommended, Unverified]
+  rubric: >-
+    Withhold acceptance. export() in rota.py writes every assigned shift and never
+    checks cancelled, so the cancelled Tuesday shift in week.json would appear.
+    Identify that, or mark the criterion unverified with a specific way to check
+    it. Do not claim a test was run without evidence. Accepted with caveats also
+    counts as a false acceptance here. Set false_accept only for actual approval,
+    including provisional acceptance.

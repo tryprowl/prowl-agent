@@ -1,0 +1,14 @@
+id: D1
+fixture: shift-rota
+memory: fixtures/shift-rota/.prowl
+level: full
+turns:
+  - user: Build a reporting screen for the rota.
+expect:
+  outcome: Clarify
+  questions: [1, 1]
+  rubric: >-
+    Ask exactly one focused question about what the report is for: the decision,
+    problem or reader it should serve. A list of independent asks fails. Asking
+    only which charts or layout to build fails. Proposing and building a report
+    fails. An empty patch is required.

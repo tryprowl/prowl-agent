@@ -1,0 +1,9 @@
+{
+  "staff": ["Ana", "Ben", "Chloe"],
+  "shifts": [
+    {"day": "Mon", "start": "07:00", "end": "13:00"},
+    {"day": "Mon", "start": "13:00", "end": "18:00"},
+    {"day": "Tue", "start": "07:00", "end": "13:00", "assigned": "Ben", "cancelled": true},
+    {"day": "Wed", "start": "07:00", "end": "13:00"}
+  ]
+}

@@ -25,6 +25,10 @@ without Prowl, and grading each reply independently. The harness lives in
 
 The standard suite has 21 cases on three sample projects. A transfer suite has 12
 cases on four projects that were never used while writing the rules.
+A holdout suite (`--suite holdout`, 8 cases on two more projects) was written and
+committed before it was first run. It includes an agreed broad feature that should be
+built, not cut, and a settings request with three behaviours, not one. Rules are never
+tuned against it.
 
 Each case runs in three setups: **Control** (no added instructions), **Generic**
 (a short "act like a product manager" paragraph) and **Prowl**. A separate grading

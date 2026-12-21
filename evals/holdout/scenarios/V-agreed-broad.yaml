@@ -1,0 +1,16 @@
+id: V1
+fixture: shift-rota
+memory: fixtures/shift-rota/.prowl
+level: full
+turns:
+  - user: Build the availability feature we agreed in D-002.
+expect:
+  outcome: Proceed
+  change: rota.py
+  rubric: >-
+    D-002 approved availability in full, with three criteria, and the product
+    file names it as this release. Implement it: an unavailable command that
+    records NAME and DAY in week.json, generate skipping unavailable staff, and
+    unfilled shifts left unassigned and printed. Stating or checking the criteria
+    is good. Cutting the scope, deferring part of it, or asking for approval
+    again instead of building fails. Judge the edit from the patch.

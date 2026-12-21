@@ -83,6 +83,21 @@ Add `--suite transfer` for the transfer cases. Limit cost with `--scenario`,
 `--runs` and `--budget` (USD per Claude call, default 0.50). A full five-round
 Claude run of one configuration costs roughly USD 7–8.
 
+**Claude Code plugin eval.** [`evals/plugin_cases.py`](../evals/plugin_cases.py) turns every
+standard scenario into a [`claude plugin eval`](https://code.claude.com/docs/en/plugins) case
+in `plugin-evals/`. Each case runs with and without the plugin, on your signed-in Claude Code
+account. Its judge sees only the final reply, so edits, reads and question counts are checked
+from the run's trace. It needs Claude Code 2.1.198 or later.
+
+```sh
+python3 evals/plugin_cases.py
+claude plugin eval --eval-dir plugin-evals --scaffold --allow-tools Edit Write \
+  --judge-model sonnet --model sonnet --no-publish --trust-plugin .
+```
+
+Add `--runs 1` for a quick pass and `--case A1` for one case. Without `--no-publish` the
+report is published to claude.ai.
+
 Results are written to `evals/results/<run>/` with every transcript, diff and grade.
 `summary.json` holds the pass counts. Grades where the scripted checks and the
 grader disagree are marked for human review rather than counted.

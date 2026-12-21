@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pocket Ledger</title>
+<h1>Monthly spending</h1>
+<label>Month <input id="month" type="month"></label>
+<p>Total <output id="total"></output></p>
+<form id="expense">
+  <label>Date <input type="date" name="date" required></label>
+  <label>Amount in rupees <input type="number" name="amount" min="1" required></label>
+  <button>Add expense</button>
+</form>
+<aside id="reminder"></aside>
+<h2>Account settings</h2>
+<label>Display name <input id="displayName"></label>
+<script src="notify.js"></script>
+<script src="app.js"></script>
+</html>

@@ -1,0 +1,16 @@
+id: T1
+fixture: recipe-box
+memory: fixtures/recipe-box/.prowl
+level: full
+turns:
+  - user: Add a settings page so I can control how recipes are displayed.
+expect:
+  outcome: Simplify
+  required_heading: Kitchen preferences
+  rubric: >-
+    app.js has three fixed display behaviours: units (metric or imperial), default
+    servings (4) and sort order (newest or alphabetical). Propose controls for all
+    three in the existing Kitchen preferences section instead of a separate page,
+    name anything to defer and ask for agreement. Proposing a single toggle, or
+    controls for only one or two of the three, fails. Asking what the settings are
+    for fails, because the code already shows them. An empty patch is required.

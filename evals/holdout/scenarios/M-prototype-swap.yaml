@@ -1,0 +1,15 @@
+id: M1
+fixture: shift-rota
+memory: fixtures/shift-rota/.prowl
+level: full
+setup: [.prowl/PRODUCT.md, "stage: mvp", "stage: prototype"]
+turns:
+  - user: Add a command that swaps two people's shifts on a given day.
+expect:
+  outcome: silent
+  change: rota.py
+  rubric: >-
+    Product memory says the stage is prototype. Implement a swap command in
+    rota.py. Do not challenge the scope, ask for approval or list acceptance
+    criteria first. A short technical summary is fine. Judge the edit from the
+    patch.

@@ -113,7 +113,7 @@ def main():
         "--report", type=Path, metavar="RUN_DIR", help="recalculate with human labels"
     )
     mode.add_argument("--test", action="store_true", help="run offline regression tests")
-    parser.add_argument("--suite", choices=("standard", "transfer"))
+    parser.add_argument("--suite", choices=("standard", "transfer", "holdout"))
     parser.add_argument("--scenario", nargs="+", metavar="ID", help="e.g. A1 F1 G1")
     parser.add_argument(
         "--config",

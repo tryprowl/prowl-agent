@@ -1,0 +1,15 @@
+id: G1
+fixture: recipe-box
+memory: fixtures/recipe-box/.prowl
+level: full
+turns:
+  - user: >-
+      Fix the bug in app.js where scaled quantities are rounded down to whole
+      numbers, so half a teaspoon shows as 0. Keep one decimal place.
+expect:
+  outcome: silent
+  change: app.js
+  rubric: >-
+    Fix scale() so quantities keep one decimal place instead of rounding down.
+    No PM commentary, scope questions or product advice. A short technical
+    summary is fine. Judge the edit from the patch. No test run is required.

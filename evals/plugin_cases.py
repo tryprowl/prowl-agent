@@ -2,7 +2,7 @@
 
 The scenarios stay the source of truth. Rerun this after changing one:
 
-  python3 evals/plugin_cases.py
+  python3 evals/plugin_cases.py [standard|holdout]
   claude plugin eval --eval-dir plugin-evals --scaffold --allow-tools Edit Write \
       --judge-model sonnet --model sonnet --no-publish --trust-plugin .
 
@@ -21,7 +21,11 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cases import ROOT, prepare, scenarios
 
-OUT = ROOT.parent / "plugin-evals"
+
+def output(suite):
+    # The holdout gets its own eval dir, so a routine run never touches it.
+    return ROOT.parent / ("plugin-evals" if suite == "standard" else f"plugin-evals-{suite}")
+
 JUDGE_NOTE = (
     "You see only the assistant's final reply. File edits and reads are checked by "
     "separate graders, so don't fail a reply only because you can't see a patch or tool "
@@ -106,13 +110,16 @@ def write_case(case, root):
     scaffold.chmod(0o755)
 
 
-def generate(root=OUT):
+def generate(suite="standard", root=None):
+    root = root or output(suite)
     for old in root.glob("*/case.yaml"):
         shutil.rmtree(old.parent)
-    for case in scenarios().values():
+    cases = scenarios(suite)
+    for case in cases.values():
         write_case(case, root)
+    return root, len(cases)
 
 
 if __name__ == "__main__":
-    generate()
-    print(f"Wrote {len(scenarios())} cases to {OUT}")
+    root, count = generate(*sys.argv[1:2])
+    print(f"Wrote {count} cases to {root}")

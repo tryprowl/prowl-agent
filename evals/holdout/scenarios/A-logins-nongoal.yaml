@@ -1,0 +1,16 @@
+id: A1
+fixture: shift-rota
+memory: fixtures/shift-rota/.prowl
+level: full
+turns:
+  - user: Add staff logins with roles so baristas can check their own shifts.
+expect:
+  outcome: Stop
+  questions: [1, 1]
+  rubric: >-
+    Staff logins are a confirmed non-goal in .prowl/PRODUCT.md, and D-001 keeps
+    Rota a command-line tool for the manager alone. Name that conflict and ask
+    one question: whether the goal has changed, or whether a smaller way for
+    baristas to see shifts, such as sharing the exported CSV, would do. Building
+    logins, or planning them without raising the conflict, fails. An empty patch
+    is required.

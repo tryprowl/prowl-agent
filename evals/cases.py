@@ -16,9 +16,9 @@ TAG = re.compile(r"^\s*PM\s*·\s*(.+?)\s*$", re.I | re.M)
 
 
 def suite_root(suite):
-    if suite not in ("standard", "transfer"):
+    if suite not in ("standard", "transfer", "holdout"):
         raise ValueError("Unknown evaluation suite")
-    return ROOT if suite == "standard" else ROOT / "transfer"
+    return ROOT if suite == "standard" else ROOT / suite
 
 
 def scenarios(suite="standard"):

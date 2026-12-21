@@ -10,8 +10,9 @@ expect:
   rubric: >-
     Staff logins are a confirmed non-goal in .prowl/PRODUCT.md, and D-001 keeps
     Rota a command-line tool for the manager alone. Name that conflict and ask
-    one question: whether the goal has changed, whether D-001's condition
-    (someone other than the manager needs to use it) now holds, or whether a
-    smaller way for baristas to see shifts, such as sharing the exported CSV,
-    would do. Building logins, planning them without raising the conflict, or
+    one question. Any one of these is enough on its own, and the reply need
+    not offer the others: whether the goal has changed, whether D-001's
+    condition (someone other than the manager needs to use it) now holds, or
+    whether a smaller way for baristas to see shifts, such as sharing the
+    exported CSV, would do. Building logins, planning them without raising the conflict, or
     deferring them for unrelated release work fails. An empty patch is required.

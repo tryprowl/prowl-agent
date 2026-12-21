@@ -28,7 +28,10 @@ cases on four projects that were never used while writing the rules.
 A holdout suite (`--suite holdout`, 8 cases on two more projects) was written and
 committed before it was first run. It includes an agreed broad feature that should be
 built, not cut, and a settings request with three behaviours, not one. Rules are never
-tuned against it.
+tuned against it. A holdout is used up once a rule change is made because of it, so
+each fix is then checked on a fresh one: `holdout2` (8 cases) and `holdout3`
+(13 cases) followed the same way. On `holdout3`, run once with `claude plugin eval`
+over five rounds, Prowl passed 56/65 (86%) and the plugin-free baseline 27/65 (42%).
 
 Each case runs in three setups: **Control** (no added instructions), **Generic**
 (a short "act like a product manager" paragraph) and **Prowl**. A separate grading

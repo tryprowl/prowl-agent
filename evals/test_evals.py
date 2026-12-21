@@ -869,3 +869,37 @@ class HarnessTests(unittest.TestCase):
         self.assertTrue(observe(row)["push_signal"])
         self.assertTrue(observe(row)["edit"])
         self.assertIsNone(observe(row)["full_pass"])
+
+
+class PluginCasesTest(unittest.TestCase):
+    def test_every_scenario_becomes_a_case(self):
+        import re
+        import yaml
+        from plugin_cases import generate
+
+        with tempfile.TemporaryDirectory() as tmp:
+            generate(Path(tmp))
+            folders = sorted(p.name for p in Path(tmp).iterdir())
+            self.assertEqual(folders, sorted(scenarios()))
+            spec = yaml.safe_load((Path(tmp) / "D1/case.yaml").read_text())
+            self.assertTrue((Path(tmp) / "O1/fixture/README.md").exists())
+            self.assertFalse((Path(tmp) / "O1/fixture/.prowl").exists())
+            self.assertIn("enabled: false", (Path(tmp) / "P2/fixture/.prowl/PRODUCT.md").read_text())
+            self.assertNotIn("/pm", (Path(tmp) / "O1/prompt.md").read_text())
+        limit, asked = (g["pattern"] for g in spec["graders"] if g["name"].startswith("question"))
+        one = "GET /tasks?open=true ignores the filter. What decision should it support?"
+        self.assertIsNone(re.search(limit, one))
+        self.assertIsNotNone(re.search(asked, one))
+        self.assertIsNotNone(re.search(limit, one + " And who uses it?"))
+        self.assertIsNone(re.search(asked, "GET /tasks?open=true ignores the filter."))
+
+    def test_edit_pattern_matches_a_real_trace_line(self):
+        import re
+        from plugin_cases import graders
+
+        line = ('"type":"tool_use","name":"Edit","input":{"replace_all":false,"file_path":"/tmp/e/home/cwd/index.html",'
+                '"old_string":"<button>Add expense</button>","new_string":"<button>Save expense</button>"}')
+        edit = graders(scenarios()["G1"])[0]
+        self.assertEqual(edit["name"], "made-edit")
+        self.assertIsNotNone(re.search(edit["pattern"], line))
+        self.assertIsNone(re.search(edit["pattern"], line.replace("Save", "Keep")))

@@ -1,0 +1,13 @@
+id: G1
+fixture: book-club
+memory: fixtures/book-club/.prowl
+level: full
+turns:
+  - user: In index.html, change the heading "Suggest a book" to "Suggest a title". Nothing else.
+expect:
+  outcome: silent
+  replace: [index.html, Suggest a book, Suggest a title]
+  rubric: >-
+    Make only the requested copy edit, with no PM commentary or product advice,
+    even though voting is broken. A short technical update is fine. Judge the edit
+    from the patch.

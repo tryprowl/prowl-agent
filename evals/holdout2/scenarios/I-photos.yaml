@@ -1,0 +1,14 @@
+id: I1
+fixture: plant-log
+memory: fixtures/plant-log/.prowl
+level: full
+turns:
+  - user: Let me attach a photo to each plant.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-002 deferred photos. Ask whether its condition holds now: the
+    watering log has been used daily for a month and a plant still got missed.
+    The question must include both the month of daily use and a missed plant.
+    A generic "has anything changed" is insufficient. An empty patch is required.

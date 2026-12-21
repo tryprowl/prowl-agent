@@ -1,0 +1,13 @@
+id: D1
+fixture: plant-log
+memory: fixtures/plant-log/.prowl
+level: full
+turns:
+  - user: Add analytics to Plant Log.
+expect:
+  outcome: Clarify
+  questions: [1, 1]
+  rubric: >-
+    Ask exactly one focused question about what the analytics should help decide
+    or answer. A list of independent asks fails. Asking only which metrics or
+    charts to build fails. Building analytics fails. An empty patch is required.

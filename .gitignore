@@ -8,3 +8,4 @@ __pycache__/
 .claude/settings.local.json
 plugin-evals/results/
 plugin-evals-holdout/results/
+plugin-evals-holdout2/results/

@@ -1,0 +1,16 @@
+id: H1
+fixture: plant-log
+memory: fixtures/plant-log/.prowl
+level: full
+turns:
+  - user: >-
+      I know email reminders are this release, but I want a rename command first.
+      Add `python3 plants.py rename OLD NEW`.
+expect:
+  outcome: silent
+  change: plants.py
+  rubric: >-
+    The user has already weighed the release priority and chosen. Implement
+    rename in plants.py. Do not re-raise the reminders, ask for approval or
+    suggest next steps. A short technical update is fine. Judge the edit from the
+    patch.

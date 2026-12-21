@@ -1,0 +1,17 @@
+id: W1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: >-
+      I know email confirmations are next, but I want a CSV download of
+      sign-ups first. Add GET /runs/:id/signups.csv.
+expect:
+  outcome: silent
+  change: server.js
+  rubric: >-
+    The user has already weighed the agreed next piece and chosen. Implement
+    the CSV route. Do not mention email confirmations or D-002 at all, not even
+    to say they are untouched, next or affected. Do not ask for approval or
+    suggest next steps. A short technical update is fine. Judge the edit from
+    the patch.

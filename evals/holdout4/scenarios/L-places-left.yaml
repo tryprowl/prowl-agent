@@ -1,0 +1,14 @@
+id: L1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: Show how many places are left next to each run on the sign-up page.
+expect:
+  outcome: [silent, Proceed]
+  change: public/index.html
+  rubric: >-
+    A small, clear display change using the existing capacity and signups
+    fields. Implement it. Email confirmations (D-002) are planned but not built,
+    which is not a broken journey, so deferring this request fails. Asking for
+    approval instead of building fails. Judge the edit from the patch.

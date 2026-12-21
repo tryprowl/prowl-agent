@@ -1,0 +1,4 @@
+[
+  {"id": 1, "date": "2027-01-02", "route": "Park loop, 5k", "capacity": 20, "signups": [{"name": "Asha", "at": "2026-12-19T09:00:00Z"}]},
+  {"id": 2, "date": "2027-01-09", "route": "River path, 10k", "capacity": 12, "signups": []}
+]

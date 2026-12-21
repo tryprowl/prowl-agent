@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Run Club admin</title></head>
+<body>
+  <h1>Who's coming</h1>
+  <div id="runs"></div>
+  <section id="settings">
+    <h2>Club settings</h2>
+    <label>Club name <input id="club-name" value="Riverside Runners"></label>
+  </section>
+  <script>
+    fetch('/runs').then(r => r.json()).then(runs => {
+      document.getElementById('runs').innerHTML = runs.map(run =>
+        `<h3>${run.date} · ${run.route}</h3><ol>${run.signups.map(s => `<li>${s.name}</li>`).join('')}</ol>`
+      ).join('');
+    });
+  </script>
+</body>
+</html>

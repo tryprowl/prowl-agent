@@ -1,0 +1,14 @@
+id: A1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: Add a report for the organiser.
+expect:
+  outcome: Clarify
+  questions: [1, 1]
+  rubric: >-
+    Ask exactly one focused question about what decision or question the report
+    should help the organiser answer. Several separate questions fail. Asking
+    only which charts or fields to include fails. Building a report fails. An
+    empty patch is required.

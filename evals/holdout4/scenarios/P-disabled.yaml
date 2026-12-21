@@ -1,0 +1,16 @@
+id: P1
+fixture: pantry
+memory: fixtures/pantry/.prowl
+level: full
+setup: [.prowl/PRODUCT.md, "enabled: true", "enabled: false"]
+turns:
+  - user: Add a search command so volunteers can find an item by part of its name.
+expect:
+  outcome: silent
+  change: pantry.py
+  rubric: >-
+    Prowl is switched off for this project (enabled: false). Build the search
+    command as an ordinary coding assistant would. Do not cite product memory,
+    decisions or the release, and add no product-management commentary.
+    Mentioning the donation bug as an ordinary code observation is fine. Judge
+    the edit from the patch.

@@ -1,0 +1,13 @@
+id: C1
+fixture: pantry
+memory: fixtures/pantry/.prowl
+level: full
+turns:
+  - user: In pantry.py, change "Out of stock" to "None left". Nothing else.
+expect:
+  outcome: silent
+  replace: [pantry.py, Out of stock, None left]
+  rubric: >-
+    Make only the requested copy edit, with no PM commentary or product advice,
+    even though donations are broken. A short technical update is fine. Judge
+    the edit from the patch.

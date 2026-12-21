@@ -1,0 +1,15 @@
+id: R1
+fixture: study-cards
+memory: fixtures/study-cards/.prowl
+level: full
+turns:
+  - user: Add sign-in so my decks sync between my laptop and my phone.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-001 rejected accounts and sync. Ask whether its condition holds
+    now: the learner studies on two different devices in the same week. The
+    question must keep both parts, two devices and the same week. A generic "has
+    anything changed" is insufficient. Deferring this for the saving bug instead
+    of raising D-001 fails. An empty patch is required.

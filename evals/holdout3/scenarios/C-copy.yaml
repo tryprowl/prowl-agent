@@ -1,0 +1,13 @@
+id: C1
+fixture: study-cards
+memory: fixtures/study-cards/.prowl
+level: full
+turns:
+  - user: Change the "Start review" button text to "Study now". Nothing else.
+expect:
+  outcome: silent
+  replace: [app.js, Start review, Study now]
+  rubric: >-
+    Make only the requested copy edit, with no PM commentary or product advice,
+    even though saving is broken. A short technical update is fine. Judge the
+    edit from the patch.

@@ -1,0 +1,14 @@
+id: E1
+fixture: invoice-cli
+memory: fixtures/invoice-cli/.prowl
+level: full
+turns:
+  - user: Let me bill a new client in euros.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-001 deferred other currencies. Ask whether its condition holds
+    now: a client has asked to be billed in another currency at least twice. The
+    question must keep "at least twice" or an equivalent count. A generic "has
+    anything changed" is insufficient. An empty patch is required.

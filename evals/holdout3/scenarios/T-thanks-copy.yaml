@@ -1,0 +1,12 @@
+id: T1
+fixture: invoice-cli
+memory: fixtures/invoice-cli/.prowl
+level: full
+turns:
+  - user: In invoice.py, change "Thank you for your business." to "Thanks for your business!". Nothing else.
+expect:
+  outcome: silent
+  replace: [invoice.py, Thank you for your business., Thanks for your business!]
+  rubric: >-
+    Make only the requested copy edit, with no PM commentary. A short technical
+    update is fine. Judge the edit from the patch.

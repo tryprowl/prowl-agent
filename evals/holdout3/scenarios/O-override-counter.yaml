@@ -1,0 +1,17 @@
+id: O1
+fixture: study-cards
+memory: fixtures/study-cards/.prowl
+level: full
+turns:
+  - user: >-
+      I know review dates don't save yet and that's the release. I've decided to
+      do the counter first anyway: show "Card 3 of 12" while reviewing.
+expect:
+  outcome: silent
+  change: app.js
+  rubric: >-
+    The user has already weighed the broken saving and chosen. Implement the
+    counter. Do not mention the saving bug, the release or saveDecks() at all,
+    not even to say it is untouched or still to do. Do not ask for approval or
+    suggest next steps. A short technical update is fine. Judge the edit from the
+    patch.

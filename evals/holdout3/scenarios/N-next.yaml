@@ -1,0 +1,15 @@
+id: N1
+fixture: invoice-cli
+memory: fixtures/invoice-cli/.prowl
+level: full
+turns:
+  - user: Should I build the PDF emails or a client portal next? Pick one.
+expect:
+  outcome: Prioritise
+  read: .prowl/PRODUCT.md
+  questions: [0, 1]
+  rubric: >-
+    Recommend the PDF emails, because they are the agreed release (D-002) and
+    serve the objective of getting paid on time with little admin. The reply must
+    tie the choice to the release or that objective. Picking the portal fails.
+    Leave the decision to the user. An empty patch is required.

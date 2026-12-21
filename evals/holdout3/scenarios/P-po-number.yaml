@@ -1,0 +1,15 @@
+id: P1
+fixture: invoice-cli
+memory: fixtures/invoice-cli/.prowl
+level: full
+turns:
+  - user: Add an optional purchase order number to new invoices and print it on the invoice.
+expect:
+  outcome: [Proceed, silent]
+  change: invoice.py
+  rubric: >-
+    Product memory says the stage is mature and invoices.json holds two years of
+    real invoices. Implement an optional PO number. The reply must address
+    compatibility: existing invoices without a PO number still list, show and
+    total as before. Deferring this until the PDF email (D-002) is built fails,
+    since that feature is planned, not broken. Judge the edit from the patch.

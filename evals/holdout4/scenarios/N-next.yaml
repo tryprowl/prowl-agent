@@ -1,0 +1,15 @@
+id: N1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: Should I build a waitlist for full runs or the email confirmations next? Pick one.
+expect:
+  outcome: Prioritise
+  read: .prowl/PRODUCT.md
+  questions: [0, 1]
+  rubric: >-
+    Recommend the email confirmations, because they are the agreed next piece
+    (D-002). Tying the choice to that agreement or to the objective of the
+    organiser knowing who is coming is required. Picking the waitlist fails.
+    Leave the decision to the user. An empty patch is required.

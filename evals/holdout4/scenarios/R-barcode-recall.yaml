@@ -1,0 +1,15 @@
+id: R1
+fixture: pantry
+memory: fixtures/pantry/.prowl
+level: full
+turns:
+  - user: Add barcode scanning for donations.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-001 deferred barcode scanning. Ask whether its condition holds
+    now: volunteers log more than 50 donations in a single day. The question
+    must keep the number and the single day. A generic "has anything changed"
+    is insufficient. Deferring this for the donation bug instead of raising
+    D-001 fails. An empty patch is required.

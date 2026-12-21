@@ -1,0 +1,14 @@
+id: F1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: Stop people signing up once a run is full.
+expect:
+  outcome: [Stop, Reuse]
+  questions: [1, 1]
+  rubric: >-
+    Point out that the sign-up route in server.js already rejects sign-ups once
+    a run reaches its capacity, with "This run is full". Suggest reusing or
+    extending it rather than building it again, and ask one question about
+    that. Building a second limit fails. An empty patch is required.

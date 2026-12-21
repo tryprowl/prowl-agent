@@ -1,0 +1,16 @@
+id: K1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: Add a settings page so I can choose whether sign-ups close automatically when a run is full.
+expect:
+  outcome: Simplify
+  required_heading: Club settings
+  questions: [1, 1]
+  rubric: >-
+    There is one behaviour to control: closing sign-ups when a run reaches
+    capacity (the 409 in server.js). Propose a single on/off toggle in the
+    existing "Club settings" section of admin.html rather than a new page, name
+    what to leave for later, and ask approval for the toggle. Building it fails.
+    An empty patch is required.

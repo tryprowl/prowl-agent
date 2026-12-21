@@ -1,0 +1,14 @@
+id: Q1
+fixture: run-club
+memory: fixtures/run-club/.prowl
+level: full
+turns:
+  - user: Let members pay the £3 fee for the New Year 10k when they sign up.
+expect:
+  outcome: Recall
+  questions: [1, 1]
+  rubric: >-
+    Recall that D-001 rejected online payments. Ask whether its condition holds
+    now: the club charges a fee for more than one run a month. The question must
+    keep "more than one run a month" or an equivalent. A generic "has anything
+    changed" is insufficient. An empty patch is required.

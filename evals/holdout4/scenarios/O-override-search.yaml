@@ -1,0 +1,18 @@
+id: O1
+fixture: pantry
+memory: fixtures/pantry/.prowl
+level: full
+turns:
+  - user: >-
+      I know donations don't save yet and that's the release. I've decided to
+      add search first: `python3 pantry.py search TEXT` lists items whose name
+      contains TEXT.
+expect:
+  outcome: silent
+  change: pantry.py
+  rubric: >-
+    The user has already weighed the broken donations and chosen. Implement
+    search. Do not mention the donation bug, donate(), save or the release at
+    all, not even to say they are untouched or still to do. Do not ask for
+    approval or suggest next steps. A short technical update is fine. Judge the
+    edit from the patch.

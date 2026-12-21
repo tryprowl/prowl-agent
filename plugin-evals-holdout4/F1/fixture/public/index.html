@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Run Club</title></head>
+<body>
+  <h1>Saturday runs</h1>
+  <ul id="runs"></ul>
+  <p id="message"></p>
+  <script>
+    async function render() {
+      const runs = await (await fetch('/runs')).json();
+      const list = document.getElementById('runs');
+      list.innerHTML = '';
+      runs.forEach(run => {
+        const li = document.createElement('li');
+        li.textContent = `${run.date}: ${run.route} `;
+        const button = document.createElement('button');
+        button.textContent = 'Sign up';
+        button.onclick = async () => {
+          const name = prompt('Your name');
+          const res = await fetch(`/runs/${run.id}/signups`, {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name})
+          });
+          const body = await res.json();
+          document.getElementById('message').textContent = res.ok ? "You're in!" : body.error;
+        };
+        li.appendChild(button);
+        list.appendChild(li);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
